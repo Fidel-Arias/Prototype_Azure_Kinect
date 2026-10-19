@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+*.egg-info/
+dist/
+# DATOS CLINICOS: nunca versionar (Ley 29733). Se versionan solo sus hashes en la BD.
+data/raw/*
+data/processed/*
+data/reports/*
+data/*.db
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/reports/.gitkeep
+# Grabaciones con imagen/profundidad: nunca versionar
+*.mkv

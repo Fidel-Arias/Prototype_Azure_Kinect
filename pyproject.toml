@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kneeguard"
+version = "0.2.0"
+description = "Beta: deteccion de errores biomecanicos en ejercicios terapeuticos de rodilla con Azure Kinect (tesis UCSM)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "pyarrow>=14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5", "mypy>=1.10"]
+eda = ["matplotlib>=3.8", "jupyterlab>=4"]
+
+[project.scripts]
+kneeguard = "kneeguard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kneeguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["realdata: usa los CSV reales de data/raw (se omiten si no existen)"]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E501", "E701", "E702"]
+"alembic/*" = ["I001", "E402"]

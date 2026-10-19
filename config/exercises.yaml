@@ -1,0 +1,37 @@
+# Catalogo patologia -> ejercicios -> errores biomecanicos.
+# Fuente: estructura de protocolos del equipo de tesis.
+# Los umbrales (threshold) estan en null A PROPOSITO: no se inventan valores clinicos.
+# Se completan al validar con los fisioterapeutas (Anexo D). Estado: pendiente_validacion.
+exercises:
+  - {code: fort_isquiotibiales, name: "Fortalecimiento de isquiotibiales"}
+  - {code: fort_excentrico_cuadriceps, name: "Fortalecimiento excentrico de cuadriceps"}
+  - {code: propiocepcion_mmii, name: "Ejercicios de propiocepcion de miembros inferiores"}
+  - {code: fort_general_mmii, name: "Fortalecimiento general de miembros inferiores"}
+  - {code: fort_gluteos_cuadriceps, name: "Fortalecimiento de gluteos y cuadriceps", implemented: true, views: [frente, lateral]}
+  - {code: fort_vasto_interno, name: "Fortalecimiento del vasto interno del cuadriceps"}
+  - {code: fort_mmii, name: "Fortalecimiento de miembros inferiores"}
+  - {code: fort_estabilizadores_cadera, name: "Fortalecimiento de estabilizadores de cadera"}
+  - {code: fort_estabilizadores_rodilla, name: "Fortalecimiento de estabilizadores de rodilla"}
+  - {code: estabilidad_isometrico, name: "Estabilidad con fortalecimiento isometrico"}
+
+pathologies:
+  - {code: rotula_alta, name: "Rotula alta", beta: false, exercises: [fort_isquiotibiales, fort_excentrico_cuadriceps, propiocepcion_mmii]}
+  - {code: artrosis, name: "Artrosis", beta: false, exercises: [fort_general_mmii, propiocepcion_mmii]}
+  - {code: tendinopatia_rotuliana, name: "Tendinopatia rotuliana", beta: true, exercises: [fort_gluteos_cuadriceps, propiocepcion_mmii]}
+  - {code: condromalacia_rotuliana, name: "Condromalacia rotuliana", beta: false, exercises: [fort_vasto_interno, propiocepcion_mmii]}
+  - {code: sindrome_dolor_patelofemoral, name: "Sindrome de dolor patelofemoral", beta: false, exercises: [fort_mmii, propiocepcion_mmii]}
+  - {code: sindrome_banda_iliotibial, name: "Sindrome de la banda iliotibial", beta: false, exercises: [fort_estabilizadores_cadera, propiocepcion_mmii]}
+  - {code: lesiones_meniscales, name: "Lesiones meniscales", beta: false, exercises: [fort_estabilizadores_rodilla, propiocepcion_mmii]}
+  - {code: ligamentos_cruzados, name: "Ligamentos cruzados", beta: false, exercises: [fort_estabilizadores_rodilla, propiocepcion_mmii]}
+  - {code: lesion_ligamentos_colaterales, name: "Lesion de ligamentos colaterales", beta: false, exercises: [fort_estabilizadores_rodilla, propiocepcion_mmii]}
+  - {code: hiperlaxitud_ligamentaria, name: "Hiperlaxitud ligamentaria", beta: false, exercises: [estabilidad_isometrico]}
+
+# Errores candidatos SOLO para el ejercicio implementado en la Beta.
+error_rules:
+  fort_gluteos_cuadriceps:
+    - {code: valgo_dinamico, name: "Valgo dinamico de rodilla", view: frente, feature: fppa_peak_deg, comparator: ">", threshold: null, status: pendiente_validacion}
+    - {code: profundidad_insuficiente, name: "Profundidad insuficiente", view: lateral, feature: knee_flexion_peak_deg, comparator: "<", threshold: null, status: pendiente_validacion}
+    - {code: profundidad_excesiva, name: "Profundidad excesiva", view: lateral, feature: knee_flexion_peak_deg, comparator: ">", threshold: null, status: pendiente_validacion}
+    - {code: asimetria_lr, name: "Asimetria izquierda-derecha", view: frente, feature: lr_asymmetry_deg, comparator: ">", threshold: null, status: pendiente_validacion}
+    - {code: inclinacion_tronco, name: "Inclinacion excesiva de tronco", view: lateral, feature: trunk_inclination_max_deg, comparator: ">", threshold: null, status: pendiente_validacion}
+    - {code: descenso_poco_controlado, name: "Descenso poco controlado", view: ambas, feature: descent_duration_s, comparator: "<", threshold: null, status: pendiente_validacion}
